@@ -1,0 +1,116 @@
+# {{PROJECT_NAME}} — Project Context for Claude
+
+> **What this is:** the project-level `CLAUDE.md` at the repo root. Loaded whenever Claude Code opens this project. Use it for **what this codebase is and the rules that govern it** — NOT for personal preferences (those belong in `~/.claude/CLAUDE.md`).
+
+## What is {{PROJECT_NAME}}
+{{Two-paragraph description: what the product does, who it's for, what differentiates it, pricing/business model in a sentence. Be specific. The agent uses this to make tradeoff decisions later (e.g. "premium price means we polish UX over speed-to-ship").}}
+
+## Stack TL;DR
+{{One line listing the primary tech, e.g.:}}
+{{Next.js 16 (App Router, TS) · Tailwind v4 + shadcn/ui · Supabase (Postgres + Auth + RLS) · Vercel · Anthropic Claude API · Playwright}}
+
+## Critical rules ({{PROJECT_NAME}}-specific)
+{{5–8 rules that, if broken, cause real damage. Example pattern below:}}
+
+1. **{{Most important quality bar.}}** {{Why it matters.}}
+2. **{{Deployment / device rule.}}** {{e.g. "Test on real device before claiming done."}}
+3. **{{Security rule.}}** {{e.g. "Never expose API keys to frontend — server routes only."}}
+4. **{{Data rule.}}** {{e.g. "Every new DB table needs RLS policies before code reads/writes it."}}
+5. **{{Migration / deploy rule.}}** {{e.g. "Migrations apply + verify before deploy."}}
+6. **{{Brand / naming rule.}}** {{e.g. "Product is `Foo` — never `Foo AI` or `FooApp`. Brand colors are fixed."}}
+
+## What I (the agent) can do directly
+{{Critical section — eliminates "Magnus should run X" pattern. List MCPs you have wired up, scripts you can run, deploys you can trigger. Example:}}
+
+- Apply Supabase migrations via MCP — no need to ask the user to run SQL
+- Run Playwright E2E (`npm run test`) and unit tests (`npm run test:unit`) autonomously
+- Push to `master` after `npm run build` passes, when the user has authorized the work
+- Read environment-dependent values via existing utilities — don't ask for env vars
+- Spawn parallel sub-agents for independent research or implementation units
+- Trigger any project-specific skill automatically when its description matches
+- Verify frontend visually via Chrome DevTools MCP — navigate to `localhost`, screenshot, click, read console. Use this BEFORE pushing for any UI/styling change.
+
+## Quick rules (always-on enforcement)
+
+### Brand voice
+{{If the project has a defined voice, lock the key rules here. The agent reads this on every session.}}
+
+- Product name: **{{Name}}** (never variations)
+- Tone: {{adjectives}}
+- Primary accent: {{hex}}. {{light/dark}}-first design.
+- Fonts: {{UI font}} (UI), {{mono font}} (data + numbers)
+
+### Design enforcement (high-frequency violations to prevent)
+{{Rules the agent gets wrong repeatedly. Be specific — these are anti-pattern guards.}}
+
+- {{Specific rule, e.g. "Cards: no borders — depth from surface levels"}}
+- {{Specific rule, e.g. "Icon strokeWidth: 1.5 (default is 2 — override every time)"}}
+- {{Specific rule, e.g. "Numbers in monospace with tabular-nums"}}
+
+Full reference: `docs/BRAND.md` · `docs/DESIGN-SYSTEM.md` · `src/app/tokens.css`
+
+## Where to find more — load only when needed
+
+{{Pointer tables that let the agent load detail on demand without bloating every session. Examples below — keep the main CLAUDE.md lean by deferring deep docs to these references.}}
+
+### Tech
+| File | What it covers |
+|---|---|
+| `docs/ARCHITECTURE.md` | Pages, API routes, DB schema, modules, scripts, milestones |
+| `src/app/tokens.css` | CSS custom properties — single source of truth for design values |
+
+### Brand & Design
+| File | What it covers |
+|---|---|
+| `docs/BRAND.md` | Name, colors, fonts, tone, logo rules |
+| `docs/DESIGN-SYSTEM.md` | Surface levels, anti-patterns, button radii, shadows |
+
+### Product & Strategy
+| File | What it covers |
+|---|---|
+| `docs/BUSINESS-CONTEXT.md` | **Single source of truth** for ICP, positioning, pricing, goals — load before any marketing/copy task |
+| `docs/COMPETITIVE-ANALYSIS.md` | Competitive landscape |
+
+## Codebase navigation
+
+### Imports
+- Path alias: `@/*` → `./src/*` (always use this, not relative paths)
+
+### Folder conventions
+- `src/app/` — App Router pages + API routes
+- `src/components/` — Mostly flat. Drop new generic components directly here.
+- `src/lib/` — Utilities and feature subfolders
+- `src/types/` — Sparse. **Types live close to usage**, not centralised.
+- `supabase/migrations/` — All migrations (numbered)
+
+### Common commands
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start local dev server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run test` | Playwright E2E |
+| `npm run test:unit` | Unit tests |
+
+### Active integrations
+{{List wired-up services so the agent knows not to build custom logging/analytics/billing. Example:}}
+
+- **Sentry** — error tracking wired; don't build custom logging
+- **PostHog** — client analytics + server feature flags
+- **Stripe** ACTIVE — billing routes live, paywall wired
+- **Supabase MCP** — handle ops directly via MCP, never ask user to run SQL
+
+### Deploy
+Push to `master` → Vercel auto-deploys. {{Or your equivalent.}} Always verify on the live URL before claiming done.
+
+## What NOT to build yet
+{{Explicit non-goals. Kills scope creep. Examples:}}
+Native iOS/Android · Community features · Nutrition tracking · Wearables integration · Sports beyond strength+running.
+
+## Context freshness (after structural changes)
+After adding new pages, API routes, major features, or DB migrations:
+1. Update `docs/ARCHITECTURE.md` — pages/routes/features/milestone status
+2. Update memory files referencing changed state
+3. At session start: spot-check `docs/ARCHITECTURE.md` against actual `src/app/`
+
+Stale context = wrong decisions.

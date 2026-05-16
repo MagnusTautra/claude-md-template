@@ -1,0 +1,42 @@
+# {{PROJECT_NAME}} — Project Context for Agents
+
+> This file is auto-synced from CLAUDE.md. To update project conventions, edit CLAUDE.md first, then re-run sync:
+> `npx tsx scripts/sync-agents-md.ts`
+>
+> Why this exists: Codex CLI, Cursor, Gemini CLI, and other coding agents look for `AGENTS.md` by convention. This is the same context as `CLAUDE.md` with Claude-specific phrasing stripped — so you can switch tools without rebuilding context.
+
+## What is {{PROJECT_NAME}}
+{{Same as CLAUDE.md, trimmed. Stripped of Claude-specific marketing nuance.}}
+
+## Stack
+{{Same as CLAUDE.md.}}
+
+## Critical rules
+{{Same as CLAUDE.md.}}
+
+## Brand voice
+{{Same as CLAUDE.md.}}
+
+## Design rules (high-frequency violations)
+{{Same as CLAUDE.md.}}
+
+## Source-of-truth docs (load only when needed)
+{{Reference tables only. No "load before any marketing task" Claude-specific framing — just the pointers.}}
+
+## Codebase navigation
+{{Same as CLAUDE.md.}}
+
+## Common commands
+{{Same as CLAUDE.md.}}
+
+## Active integrations
+{{Same as CLAUDE.md.}}
+
+## Deploy
+{{Same as CLAUDE.md.}}
+
+## What NOT to build yet
+{{Same as CLAUDE.md.}}
+
+## Context freshness
+{{Same as CLAUDE.md, trimmed.}}
